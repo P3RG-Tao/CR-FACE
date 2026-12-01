@@ -1,0 +1,21 @@
+seed: 2024
+device: cpu
+test_only: true
+model:
+  backbone: tiny
+  image_size: 32
+  timesteps: 16
+  sample_steps: 4
+  train_sample_steps: 2
+  gradient_checkpointing: false
+train:
+  steps: 30
+  batch_size: 2
+  accumulation: 1
+  expected_global_batch: 2
+  num_workers: 0
+  save_every: 15
+  amp: false
+paths:
+  train_manifest: data/smoke/train.json
+  output: runs/smoke

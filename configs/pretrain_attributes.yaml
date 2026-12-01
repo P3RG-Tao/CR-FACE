@@ -1,0 +1,10 @@
+_base_: base.yaml
+device: cuda
+train:
+  batch_size: 32
+  num_workers: 4
+  attribute_pretrain_epochs: 20
+paths:
+  train_manifest: data/celeba/train.json
+  val_manifest: data/celeba/val.json
+  output: runs/attributes

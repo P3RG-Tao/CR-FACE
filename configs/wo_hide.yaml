@@ -1,0 +1,5 @@
+_base_: base.yaml
+loss:
+  hiding: 0.0
+paths:
+  output: runs/wo_hide

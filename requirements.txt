@@ -1,0 +1,13 @@
+torch>=2.1
+torchvision>=0.16
+Pillow>=9.5
+PyYAML>=6.0
+numpy>=1.23
+tqdm>=4.64
+pytest>=7.0
+# Optional metric backends:
+# lpips>=0.1.4
+# scikit-image>=0.20
+# facenet-pytorch>=2.5
+# dlib>=19.24
+

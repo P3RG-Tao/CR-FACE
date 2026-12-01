@@ -1,0 +1,6 @@
+_base_: base.yaml
+train:
+  modes: [identity]
+paths:
+  train_manifest: data/ffhq/train.json
+  output: runs/identity_ffhq

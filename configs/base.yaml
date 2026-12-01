@@ -1,0 +1,47 @@
+seed: 2024
+device: cuda
+test_only: false
+model:
+  backbone: diffae256
+  image_size: 256
+  timesteps: 1000
+  sample_steps: 50
+  train_sample_steps: 4
+  gradient_checkpointing: true
+  train_backbone: true
+  hiding_noise: 0.01
+  png_simulation: true
+train:
+  steps: 12000
+  batch_size: 4
+  accumulation: 1
+  expected_global_batch: 16
+  lr: 0.0001
+  betas: [0.0, 0.99]
+  num_workers: 4
+  save_every: 500
+  modes: [identity, attribute, joint]
+  edit_attributes: [Male, Smiling, Young]
+  amp: true
+  clip_grad: 1.0
+  ema_decay: 0.999
+paths:
+  diffae: assets/ffhq256_autoenc/last.ckpt
+  arcface: assets/ms1mv3_arcface_r50.pth
+  attributes: assets/attributes.pt
+  vgg: assets/vgg16-397923af.pth
+  train_manifest: data/celebahq/train.json
+  val_manifest: ""
+  output: runs/joint
+loss:
+  diffusion: 1.0
+  adversarial: 1.0
+  cycle: 1.0
+  orthogonality: 1.0
+  perceptual: 1.0
+  identity: 1.0
+  attribute: 1.0
+  hiding: 5.0
+  target_attribute: 1.0
+  anonymous_identity: 1.0
+  attribute_classification: 1.0

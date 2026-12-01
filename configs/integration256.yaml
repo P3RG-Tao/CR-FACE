@@ -1,0 +1,15 @@
+_base_: base.yaml
+# Real diffusion + ArcFace assets; incomplete attribute pretraining is allowed
+# ONLY because this configuration is explicitly TEST-ONLY.
+test_only: true
+device: cuda
+train:
+  steps: 30
+  batch_size: 1
+  accumulation: 1
+  expected_global_batch: 1
+  num_workers: 0
+  save_every: 15
+paths:
+  train_manifest: data/integration/train.json
+  output: runs/integration256
